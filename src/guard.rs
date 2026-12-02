@@ -87,6 +87,7 @@ fn is_public_v4(ip: Ipv4Addr) -> bool {
     let protocol_assignments = (first, second, third) == (192, 0, 0);
     let benchmarking = first == 198 && (18..20).contains(&second);
     let reserved = first >= 240;
+    let relayed_6to4 = (first, second, third) == (192, 88, 99);
 
     !(ip.is_private()
         || ip.is_loopback()
@@ -95,6 +96,7 @@ fn is_public_v4(ip: Ipv4Addr) -> bool {
         || ip.is_broadcast()
         || ip.is_multicast()
         || first == 0
+        || relayed_6to4
         || shared
         || protocol_assignments
         || benchmarking
@@ -108,14 +110,22 @@ fn is_public_v6(ip: Ipv6Addr) -> bool {
     let link_local = first & 0xffc0 == 0xfe80;
     // Addresses that carry an IPv4 address inside, which a gateway would connect to: NAT64,
     // 6to4, and the old IPv4-compatible form.
-    let translated =
-        segments[..6] == [0x64, 0xff9b, 0, 0, 0, 0] || first == 0x2002 || segments[..6] == [0; 6];
+    let translated = segments[..6] == [0x64, 0xff9b, 0, 0, 0, 0]
+        || segments[..3] == [0x64, 0xff9b, 1]
+        || first == 0x2002
+        || segments[..2] == [0x2001, 0]
+        || segments[..6] == [0; 6]
+        || segments[..6] == [0, 0, 0, 0, 0xffff, 0];
+    let site_local = first & 0xffc0 == 0xfec0;
+    let discarded = segments[..4] == [0x100, 0, 0, 0];
 
     !(ip.is_loopback()
         || ip.is_unspecified()
         || ip.is_multicast()
         || unique_local
         || link_local
+        || site_local
+        || discarded
         || translated)
 }
 
@@ -152,6 +162,12 @@ mod tests {
             "240.0.0.1",
             "255.255.255.255",
             "192.0.0.8",
+            "192.88.99.1",
+            "64:ff9b:1::a00:1",
+            "2001::1",
+            "fec0::1",
+            "100::1",
+            "::ffff:0:10.0.0.1",
         ] {
             assert!(!public(ip), "{ip} is not public");
         }

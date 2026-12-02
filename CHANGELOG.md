@@ -2,6 +2,14 @@
 
 All notable changes to this package are documented here. The package follows [semantic versioning](https://semver.org).
 
+## 1.0.1
+
+Security fixes from an audit of the package, and the first version numbered as stable.
+
+- With `HTTPS_PROXY`, `HTTP_PROXY`, or `ALL_PROXY` set, pages were fetched through that proxy, which looked the name up itself: the resolver that only hands out public addresses was never asked. Proxies from the environment are no longer used.
+- `OPEN_GRAPH_TIMEOUT_SECONDS` limits the whole fetch, redirects included. Before, it limited each wait for more of the page, so a server that sent a byte every few seconds held a fetch open for as long as it liked.
+- More address ranges that lead into a network are refused: local-use NAT64 (`64:ff9b:1::/48`), Teredo, site-local addresses, the discard prefix, and `192.88.99.0/24`.
+
 ## 0.2.1
 
 Security fixes.

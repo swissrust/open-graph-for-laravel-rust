@@ -43,7 +43,11 @@ impl Fetcher {
                 let transport = transport.redirect(redirect::Policy::none());
                 match allow_private {
                     true => transport,
-                    false => transport.dns_resolver(Arc::new(guard::PublicOnly)),
+                    // Through a proxy from the environment, the proxy would look the name up,
+                    // and the resolver that keeps addresses public would never be asked.
+                    false => transport
+                        .no_proxy()
+                        .dns_resolver(Arc::new(guard::PublicOnly)),
                 }
             });
 
@@ -51,6 +55,22 @@ impl Fetcher {
     }
 
     pub(crate) async fn fetch(&self, url: &str) -> laravel::Result<Preview> {
+        // The client's own timeout limits each wait for more of a page, not the page. A server
+        // that sends a byte every few seconds would hold the fetch for days.
+        let longest = Duration::from_secs(self.0.config.timeout_seconds.max(1));
+
+        tokio::time::timeout(longest, self.fetch_now(url))
+            .await
+            .map_err(|_| {
+                laravel::Error::msg(format!(
+                    "{} took longer than {} seconds.",
+                    url.trim(),
+                    longest.as_secs()
+                ))
+            })?
+    }
+
+    async fn fetch_now(&self, url: &str) -> laravel::Result<Preview> {
         let mut url = Url::parse(url.trim())
             .map_err(|error| laravel::Error::msg(format!("`{url}` isn't an address: {error}.")))?;
         url.set_fragment(None);

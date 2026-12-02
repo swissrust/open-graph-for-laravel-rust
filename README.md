@@ -131,7 +131,7 @@ laravel mcp:install
 
 - **It doesn't run JavaScript.** A page that writes its tags with a script has none for this package, as for every other crawler. Sites that want previews declare them in their HTML.
 - **It reads UTF-8.** Other encodings keep their ASCII characters, and lose the rest.
-- **One gap remains in the address check.** The host is resolved once for the check and again for the request. A hostile DNS server can answer differently the second time. To close the gap, also deny your application's outgoing traffic to private ranges at the network level, which is good practice with or without this package.
+- **The address check is the application's, not the network's.** A name is looked up by a resolver that only hands out public addresses, so a DNS server can't answer differently for the request than for the check, and proxies from the environment (`HTTPS_PROXY` and the like) are not used, because a proxy would look the name up itself. Denying your application's outgoing traffic to private ranges at the network level is still good practice, with or without this package.
 - **It doesn't limit how often a person asks.** Put the framework's rate limiting on the route that fetches previews, or your server becomes someone's crawler.
 
 ## Testing your application
