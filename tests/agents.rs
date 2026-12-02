@@ -12,7 +12,7 @@ fn create() -> Application {
                 "base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
             ),
             ("OPEN_GRAPH_ALLOW_PRIVATE", "true"),
-            ("MCP_TOKEN", "agent"),
+            ("MCP_TOKEN", "agent-agent-agent-agent-agent-agent"),
         ])
         .with_providers(|providers| {
             providers.add(OpenGraphServiceProvider);
@@ -32,7 +32,7 @@ async fn an_agent_reads_a_page_s_preview(app: Application) {
 
     let answer: Value = app
         .post("/api/mcp")
-        .header("authorization", "Bearer agent")
+        .header("authorization", "Bearer agent-agent-agent-agent-agent-agent")
         .json(json!({ "jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": { "name": "open_graph_fetch", "arguments": { "url": "https://agents.example/page" } } }))
         .await
         .assert_ok()
