@@ -1,6 +1,6 @@
 [package]
 name = "open-graph-for-laravel-rust"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.99"
 description = "Link previews for Laravel for Rust applications: reads a page's Open Graph data safely, with protection against requests to your internal network, a size limit, and a cache."
@@ -9,12 +9,14 @@ repository = "https://github.com/swissrust/open-graph-for-laravel-rust"
 readme = "README.md"
 keywords = ["laravel", "opengraph", "link-preview", "metadata", "ssrf"]
 categories = ["web-programming", "parser-implementations"]
-include = ["src/**", "Cargo.toml", "README.md", "LICENSE.md", "CHANGELOG.md"]
+include = ["src/**", "skills/**", "Cargo.toml", "README.md", "LICENSE.md", "CHANGELOG.md"]
 
 [lib]
 name = "open_graph"
 
 [dependencies]
 laravel-rust = { version = "0.1", default-features = false }
+mcp-for-laravel-rust = "0.1"
 serde = { version = "1", features = ["derive"] }
+serde_json = "1"
 tokio = { version = "1", features = ["net"] }

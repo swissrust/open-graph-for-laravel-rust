@@ -112,6 +112,21 @@ let preview = open_graph::parse(&html, "https://example.com/blog/post");
 
 Failures aren't cached, so a page that was down is tried again the next time.
 
+## AI agents
+
+With [MCP for Laravel Rust](https://github.com/swissrust/mcp-for-laravel-rust) in your application, Claude Code and other agents can use the package:
+
+```sh
+cargo add mcp-for-laravel-rust
+laravel mcp:install
+```
+
+| Tool | |
+| --- | --- |
+| `open_graph_fetch` | Reads a page's link preview |
+
+`mcp:install` also writes a [skill](skills/open-graph/SKILL.md) that tells coding agents how to use this package.
+
 ## What it doesn't do
 
 - **It doesn't run JavaScript.** A page that writes its tags with a script has none for this package, as for every other crawler. Sites that want previews declare them in their HTML.

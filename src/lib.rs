@@ -43,6 +43,7 @@ mod guard;
 mod html;
 mod preview;
 mod provider;
+mod tools;
 
 pub use config::OpenGraphConfig;
 pub use preview::{Preview, parse};

@@ -23,6 +23,8 @@ impl ServiceProvider for OpenGraphServiceProvider {
 
     fn register(&self, app: &mut Registrar) {
         app.discover(env!("CARGO_CRATE_NAME"));
+        crate::tools::register();
+        mcp::skill("open-graph", include_str!("../skills/open-graph/SKILL.md"));
 
         let config = app.config().section::<OpenGraphConfig>().clone();
         let fetcher = Fetcher::new(config, &app.config().app.name, &app.config().app.url);
