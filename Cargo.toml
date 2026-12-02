@@ -1,6 +1,6 @@
 [package]
 name = "open-graph-for-laravel-rust"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2024"
 rust-version = "1.99"
 description = "Link previews for Laravel for Rust applications: reads a page's Open Graph data safely, with protection against requests to your internal network, a size limit, and a cache."

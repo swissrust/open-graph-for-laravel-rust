@@ -117,9 +117,15 @@ pub fn parse(html: &str, url: &str) -> Preview {
     }
 
     let base = Url::parse(url).ok();
-    let absolute = |address: &String| match &base {
-        Some(base) => base.join(address.trim()).map(String::from).ok(),
-        None => Some(address.clone()),
+    // Only web addresses: the page chooses these, and an application that renders one as a link
+    // would otherwise render the page's `javascript:` address.
+    let absolute = |address: &String| {
+        let address = match &base {
+            Some(base) => base.join(address.trim()).ok()?,
+            None => Url::parse(address.trim()).ok()?,
+        };
+
+        matches!(address.scheme(), "http" | "https").then(|| String::from(address))
     };
     let first = |keys: &[&str]| keys.iter().find_map(|key| properties.get(*key).cloned());
 

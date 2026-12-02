@@ -291,3 +291,21 @@ async fn the_command_shows_a_preview(app: Application) {
         .assert_output_contains("Title        Sauerteigbrot backen & geniessen")
         .assert_output_contains("Image        https://rezepte.example/bilder/brot.jpg");
 }
+
+#[test]
+fn only_web_addresses_are_kept_from_a_page() {
+    let preview = open_graph::parse(
+        r#"<head>
+            <meta property="og:url" content="javascript:alert(1)">
+            <meta property="og:image" content="data:text/html,<script>alert(1)</script>">
+            <link rel="icon" href="JavaScript:alert(1)">
+            <meta property="og:title" content="A page">
+        </head>"#,
+        "https://example.com/page",
+    );
+
+    assert_eq!(preview.url, "https://example.com/page");
+    assert_eq!(preview.image, None);
+    assert_eq!(preview.favicon, None);
+    assert_eq!(preview.title.as_deref(), Some("A page"));
+}

@@ -32,12 +32,20 @@ impl Fetcher {
                 format!("Mozilla/5.0 (compatible; {application} link preview; +{site})")
             });
 
+        let allow_private = config.allow_private;
+
         // Redirects are followed here, one at a time, so each address can be checked before it
         // is fetched. A client that follows them itself would follow one into the network.
         let http = Client::new()
             .timeout(Duration::from_secs(config.timeout_seconds.max(1)))
             .user_agent(&user_agent)
-            .configure_transport(|transport| transport.redirect(redirect::Policy::none()));
+            .configure_transport(move |transport| {
+                let transport = transport.redirect(redirect::Policy::none());
+                match allow_private {
+                    true => transport,
+                    false => transport.dns_resolver(Arc::new(guard::PublicOnly)),
+                }
+            });
 
         Self(Arc::new(Inner { config, http }))
     }
