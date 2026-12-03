@@ -125,6 +125,8 @@ laravel mcp:install
 | --- | --- |
 | `open_graph_fetch` | Reads a page's link preview |
 
+A caller with a token of its own (`MCP_TOKENS`) needs an ability for these tools: `open-graph.read` for `open_graph_fetch`. The owner of `MCP_TOKEN` and `mcp:serve` at the terminal may call them all. One caller may call `open_graph_fetch` 30 times a minute.
+
 `mcp:install` also writes a [skill](skills/open-graph/SKILL.md) that tells coding agents how to use this package.
 
 ## What it doesn't do

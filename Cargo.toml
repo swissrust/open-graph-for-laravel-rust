@@ -1,6 +1,6 @@
 [package]
 name = "open-graph-for-laravel-rust"
-version = "1.0.1"
+version = "1.1.0"
 edition = "2024"
 rust-version = "1.99"
 description = "Link previews for Laravel for Rust applications: reads a page's Open Graph data safely, with protection against requests to your internal network, a size limit, and a cache."
@@ -16,7 +16,7 @@ name = "open_graph"
 
 [dependencies]
 laravel-rust = { version = "0.1", default-features = false }
-mcp-for-laravel-rust = "1.0.1"
+mcp-for-laravel-rust = "1.2.0"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 tokio = { version = "1", features = ["net", "time"] }

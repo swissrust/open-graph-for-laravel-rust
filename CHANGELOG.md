@@ -2,6 +2,12 @@
 
 All notable changes to this package are documented here. The package follows [semantic versioning](https://semver.org).
 
+## 1.1.0
+
+- The tools for agents need an ability from callers with a token of their own: `open-graph.read` for `open_graph_fetch`. Nothing changes for `MCP_TOKEN` and for `mcp:serve`.
+- One caller may call `open_graph_fetch` 30 times a minute.
+- Needs MCP for Laravel Rust 1.2.
+
 ## 1.0.1
 
 Security fixes from an audit of the package, and the first version numbered as stable.
